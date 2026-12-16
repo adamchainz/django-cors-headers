@@ -14,9 +14,9 @@ django-cors-headers
 .. image:: https://img.shields.io/badge/code%20style-black-000000.svg?style=for-the-badge
     :target: https://github.com/psf/black
 
-.. image:: https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white&style=for-the-badge
-   :target: https://github.com/pre-commit/pre-commit
-   :alt: pre-commit
+.. image:: https://img.shields.io/badge/prek-enabled-brightgreen?style=for-the-badge
+   :target: https://github.com/j178/prek
+   :alt: prek
 
 A Django App that adds Cross-Origin Resource Sharing (CORS) headers to
 responses. This allows in-browser requests to your Django application from
