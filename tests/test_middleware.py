@@ -54,6 +54,21 @@ class CorsMiddlewareTests(TestCase):
         resp = self.client.get("/", headers={"origin": "https://example.org"})
         assert resp[ACCESS_CONTROL_ALLOW_ORIGIN] == "https://example.org"
 
+    @override_settings(CORS_ALLOWED_ORIGINS=["https://EXAMPLE.org:443"])
+    def test_get_in_allowed_origins_with_case_and_default_port(self):
+        resp = self.client.get("/", headers={"origin": "https://example.org"})
+        assert resp[ACCESS_CONTROL_ALLOW_ORIGIN] == "https://example.org"
+
+    @override_settings(CORS_ALLOWED_ORIGINS=["http://example.org:80"])
+    def test_get_in_allowed_origins_with_http_default_port(self):
+        resp = self.client.get("/", headers={"origin": "http://example.org"})
+        assert resp[ACCESS_CONTROL_ALLOW_ORIGIN] == "http://example.org"
+
+    @override_settings(CORS_ALLOWED_ORIGINS=["https://example.org:8443"])
+    def test_get_not_in_allowed_origins_due_to_wrong_port(self):
+        resp = self.client.get("/", headers={"origin": "https://example.org"})
+        assert ACCESS_CONTROL_ALLOW_ORIGIN not in resp
+
     @override_settings(CORS_ALLOWED_ORIGINS=["https://example.org"])
     async def test_async_get_in_allowed_origins(self):
         resp = await self.async_client.get("/async/", origin="https://example.org")

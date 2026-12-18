@@ -5,6 +5,10 @@ Changelog
 Unreleased
 ----------
 
+* Match ``CORS_ALLOWED_ORIGINS`` entries case-insensitively and ignore
+  default ports, so ``https://EXAMPLE.com:443`` matches an ``Origin`` of
+  ``https://example.com`` as sent by browsers.
+
 * Drop Python 3.10 support.
 
 * Support Python 3.15.
