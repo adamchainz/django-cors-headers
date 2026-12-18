@@ -15,7 +15,7 @@ concurrency:
 jobs:
   prek:
     name: prek
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     permissions:
       contents: read
@@ -31,7 +31,7 @@ jobs:
 
   tests:
     name: Python ${{ matrix.python-version }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     strategy:
       matrix:
@@ -70,7 +70,7 @@ jobs:
 
   coverage:
     name: Coverage
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [prek, tests]
     if: always()
     steps:
@@ -117,7 +117,7 @@ jobs:
   release:
     needs: [coverage]
     if: success() && startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     environment: release
 
     permissions:
