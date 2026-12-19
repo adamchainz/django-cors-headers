@@ -17,7 +17,7 @@ body:
   attributes:
     label: Python Version
     description: Which version of Python were you using?
-    placeholder: 3.14.0
+    placeholder: 3.15.0
   validations:
     required: false
 - type: input
