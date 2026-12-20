@@ -158,8 +158,32 @@ class CorsMiddleware:
         return any(return_value for function, return_value in signal_responses)
 
     def _url_in_whitelist(self, url: SplitResult) -> bool:
-        origins = [urlsplit(o) for o in conf.CORS_ALLOWED_ORIGINS]
-        return any(
-            origin.scheme == url.scheme and origin.netloc == url.netloc
-            for origin in origins
-        )
+        normalized = _normalize_origin(url)
+        if normalized is None:
+            return False
+        for allowed in conf.CORS_ALLOWED_ORIGINS:
+            try:
+                allowed_url = urlsplit(allowed)
+            except ValueError:
+                continue
+            if _normalize_origin(allowed_url) == normalized:
+                return True
+        return False
+
+
+def _normalize_origin(
+    url: SplitResult,
+) -> tuple[str, str | None, str | None, str | None, int | None] | None:
+    try:
+        port = url.port
+    except ValueError:
+        return None
+    if (url.scheme, port) in (("http", 80), ("https", 443)):
+        port = None
+    hostname = url.hostname
+    if hostname is not None:
+        try:
+            hostname = hostname.encode("idna").decode("ascii")
+        except UnicodeError:
+            pass
+    return (url.scheme, url.username, url.password, hostname, port)
