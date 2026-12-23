@@ -5,6 +5,8 @@ Changelog
 Unreleased
 ----------
 
+* Match allowed origins after normalizing the scheme and host case and omitting default ports, so ``CORS_ALLOWED_ORIGINS = ["https://example.com:443"]`` matches an ``Origin`` of ``https://example.com`` and vice versa.
+
 * Drop Python 3.10 support.
 
 * Support Python 3.15.
