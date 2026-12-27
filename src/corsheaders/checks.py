@@ -156,7 +156,7 @@ def check_settings(**kwargs: Any) -> list[CheckMessage]:
                     "The CORS_REPLACE_HTTPS_REFERER setting has been removed"
                     + " - see django-cors-headers' CHANGELOG."
                 ),
-                id="corsheaders.E013",
+                id="corsheaders.E016",
             )
         )
 

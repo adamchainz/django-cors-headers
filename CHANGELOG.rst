@@ -5,6 +5,9 @@ Changelog
 Unreleased
 ----------
 
+* Fix the system check for the removed ``CORS_REPLACE_HTTPS_REFERER`` setting using ID ``corsheaders.E013``, which was already used by the check for origins missing a scheme or netloc.   
+  It now uses ``corsheaders.E016``, so the two checks can be silenced independently.
+
 * Drop Python 3.10 support.
 
 * Support Python 3.15.
