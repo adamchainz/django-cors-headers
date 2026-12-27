@@ -156,4 +156,4 @@ class ChecksTests(SimpleTestCase):
 
     @override_settings(CORS_REPLACE_HTTPS_REFERER="something")
     def test_cors_replace_https_referer_failure(self):
-        self.check_error_codes(["corsheaders.E013"])
+        self.check_error_codes(["corsheaders.E016"])
