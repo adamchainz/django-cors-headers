@@ -158,8 +158,25 @@ class CorsMiddleware:
         return any(return_value for function, return_value in signal_responses)
 
     def _url_in_whitelist(self, url: SplitResult) -> bool:
+        target = self._origin_tuple(url)
+        if target is None:
+            return False
         origins = [urlsplit(o) for o in conf.CORS_ALLOWED_ORIGINS]
-        return any(
-            origin.scheme == url.scheme and origin.netloc == url.netloc
-            for origin in origins
-        )
+        return any(self._origin_tuple(origin) == target for origin in origins)
+
+    @staticmethod
+    def _origin_tuple(
+        url: SplitResult,
+    ) -> tuple[str, str | None, int | None, str | None, str | None] | None:
+        # Origins are serialized with a lowercase scheme and host and with
+        # default ports omitted, so compare the normalized components rather
+        # than the raw netloc: "https://example.com:443" in the settings must
+        # match an Origin of "https://example.com", and vice versa.
+        try:
+            port = url.port
+        except ValueError:
+            return None
+        scheme = url.scheme.lower()
+        if port == {"http": 80, "https": 443, "ws": 80, "wss": 443}.get(scheme):
+            port = None
+        return (scheme, url.hostname, port, url.username, url.password)
